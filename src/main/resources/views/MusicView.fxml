@@ -44,8 +44,8 @@
       <Label fx:id="lblSelectedPlaylist" layoutX="341.0" layoutY="91.0" prefHeight="18.0" prefWidth="329.0" style="-fx-background-color: #DC143C;" text="No playlist selected" />
       <AnchorPane layoutY="410.0" prefHeight="70.0" prefWidth="686.0" style="-fx-background-color: #DC143C;">
          <children>
-            <Button fx:id="btnPlayPause" layoutX="591.0" layoutY="36.0" mnemonicParsing="false" onAction="#handlePlayPause" style="-fx-background-color: #3A3A3A;" text="&gt;|" textFill="CRIMSON" AnchorPane.leftAnchor="591.0" />
-            <Button fx:id="btnNext" layoutX="630.0" layoutY="36.0" mnemonicParsing="false" onAction="#handleNext" style="-fx-background-color: #3A3A3A;" text="--&gt;" textFill="CRIMSON" />
+            <Button fx:id="btnPlayPause" layoutX="588.0" layoutY="35.0" maxWidth="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#handlePlayPause" prefHeight="25.6" prefWidth="34.0" style="-fx-background-color: #3A3A3A;" text="▶" textAlignment="JUSTIFY" textFill="CRIMSON" AnchorPane.leftAnchor="588.0" />
+            <Button fx:id="btnNext" layoutX="629.0" layoutY="35.0" maxWidth="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#handleNext" prefHeight="25.6" prefWidth="34.0" style="-fx-background-color: #3A3A3A;" text="⏩" textFill="CRIMSON" />
             <HBox layoutX="172.0" layoutY="3.0" prefHeight="26.0" prefWidth="501.0">
                <children>
                   <Label fx:id="lblCurrentTime" prefHeight="18.0" prefWidth="52.0" text="00:00" />
@@ -55,7 +55,7 @@
             </HBox>
             <Label fx:id="lblNowPlayingTitle" layoutX="182.0" layoutY="31.0" text="No song selected" />
             <Label fx:id="lblNowPlayingArtist" layoutX="182.0" layoutY="52.0" text="Unknown artist" />
-            <Button fx:id="btnPrevious" layoutX="547.0" layoutY="36.0" mnemonicParsing="false" onAction="#handlePrevious" style="-fx-background-color: #3A3A3A;" text="&lt;--" textFill="CRIMSON" />
+            <Button fx:id="btnPrevious" layoutX="547.0" layoutY="35.0" maxWidth="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#handlePrevious" prefHeight="25.6" prefWidth="34.0" style="-fx-background-color: #3A3A3A;" text="⏪" textFill="CRIMSON" />
             <Slider fx:id="sldVolume" layoutX="14.0" layoutY="10.0" orientation="VERTICAL" prefHeight="49.0" prefWidth="14.0" />
             <TextField fx:id="txtVolumeIcon" editable="false" focusTraversable="false" layoutX="33.0" layoutY="22.0" prefHeight="26.0" prefWidth="27.0" style="-fx-background-color: #3A3A3A; -fx-text-fill: #dc143c;" text="🔉" />
          </children>

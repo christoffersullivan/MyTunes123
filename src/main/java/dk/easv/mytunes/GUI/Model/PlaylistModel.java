@@ -1,15 +1,19 @@
 package dk.easv.mytunes.GUI.Model;
 
+// Project Imports
 import dk.easv.mytunes.BE.Playlist;
 import dk.easv.mytunes.BE.Song;
 import dk.easv.mytunes.BLL.PlaylistManager;
 import dk.easv.mytunes.BLL.SongManager;
+
+// Java imports
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 
-/**
- * Keeps the playlists, and the songs of the currently selected playlist, in sync with the data source.
+
+/*
+Playlist model sends data to the BLL playlistManager layer
  */
 public class PlaylistModel {
 
@@ -30,23 +34,23 @@ public class PlaylistModel {
         return playlists;
     }
 
-    /**
-     * Songs of the current playlist, in playlist order, with the main window's filter applied.
+    /*
+     Song filter
      */
     public FilteredList<Song> getObservableSongs() {
         return filteredSongs;
     }
 
-    /**
-     * Makes the given playlist current and loads its songs (null = no playlist).
+    /*
+     loads and refreshes playlist
      */
     public void loadSongs(Playlist playlist) throws Exception {
         currentPlaylist = playlist;
         reload();
     }
 
-    /**
-     * Reloads the current playlist's songs, e.g. after a song was edited or deleted.
+    /*
+    Refreshes the current playlist songs
      */
     public void reload() throws Exception {
         if (currentPlaylist == null) {
@@ -75,8 +79,8 @@ public class PlaylistModel {
         }
     }
 
-    /**
-     * Deletes the playlist only; the songs in it are kept.
+    /*
+     Deletes playlist and keeps songs
      */
     public void deletePlaylist(Playlist playlist) throws Exception {
         playlistManager.deletePlaylist(playlist);
@@ -88,8 +92,8 @@ public class PlaylistModel {
         }
     }
 
-    /**
-     * @return false if the song was already in the playlist
+    /*
+     Reloads playlist after it checks in the manager
      */
     public boolean addSongToPlaylist(Playlist playlist, Song song) throws Exception {
         boolean added = playlistManager.addSongToPlaylist(playlist, song);

@@ -55,8 +55,8 @@ public class MusicViewController {
     @FXML private Label lblCurrentTime, lblFullTime, lblNowPlayingTitle, lblNowPlayingArtist;
     @FXML private Slider sldTime, sldVolume;
 
-    private static final String PLAY_TEXT = ">|";
-    private static final String PAUSE_TEXT = "||";
+    private static final String PLAY_TEXT = "▶";
+    private static final String PAUSE_TEXT = "⏸";
 
     private SongModel songModel;
     private PlaylistModel playlistModel;
@@ -100,23 +100,6 @@ public class MusicViewController {
         tblSongs.setItems(sortedAllSongs);
 
         tblPlaylists.setItems(playlistModel.getPlaylists());
-        playlistModel.getPlaylists().addListener(
-                (javafx.collections.ListChangeListener<Playlist>) change -> Platform.runLater(tblPlaylists::refresh));
-
-        tblPlaylists.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
-            try {
-                playlistModel.loadSongs(newValue);
-            } catch (Exception e) {
-                AlertUtil.showError(e);
-            }
-            tblSongs.setItems(newValue == null ? sortedAllSongs : sortedPlaylistSongs);
-            lblSelectedPlaylist.setText(newValue == null
-                    ? "No playlist selected (showing all songs)" : newValue.getName());
-            updateButtonStates();
-        });
-
-        /*
-        tblPlaylists.setItems(playlistModel.getPlaylists());
         playlistModel.getPlaylists().addListener((ListChangeListener<Playlist>) change -> {
             tblPlaylists.refresh();
         });
@@ -138,7 +121,7 @@ public class MusicViewController {
 
             updateButtonStates();
 });
-         */
+
 
         tblSongs.getSelectionModel().selectedItemProperty().addListener(
                 (observable, oldValue, newValue) -> updateButtonStates());

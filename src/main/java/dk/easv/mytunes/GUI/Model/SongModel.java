@@ -9,8 +9,8 @@ import javafx.collections.transformation.FilteredList;
 import java.io.File;
 import java.io.IOException;
 
-/**
- * Keeps the songs shown in the GUI in sync with the data source.
+/*
+Song model sends data to the BLL SongManager layer
  */
 public class SongModel {
 
@@ -25,15 +25,15 @@ public class SongModel {
         filteredList = new FilteredList<>(songsToBeViewed);
     }
 
-    /**
-     * The songs with the main window's filter applied.
+    /*
+    Song filter
      */
     public FilteredList<Song> getObservableSongs() {
         return filteredList;
     }
 
-    /**
-     * All songs, unfiltered (for dialogs that do their own searching).
+    /*
+    Getter for list of songs
      */
     public ObservableList<Song> getAllSongs() {
         return songsToBeViewed;
@@ -45,11 +45,11 @@ public class SongModel {
         return created;
     }
 
-    /**
-     * @param updatedSong a song with the id of the song to update and the new values
+    /*
+    Checks song Id and updates accordingly
      */
     public void updateSong(Song updatedSong) throws Exception {
-        // Save first - only touch the GUI list if the database update succeeded
+
         songManager.updateSong(updatedSong);
 
         for (int i = 0; i < songsToBeViewed.size(); i++) {
@@ -65,23 +65,22 @@ public class SongModel {
         songsToBeViewed.remove(selectedSong);
     }
 
-    /**
-     * Copies the chosen audio file into the project's music folder.
-     * @return the relative path to store on the song
+    /*
+    Copies song in to the music folder
      */
     public String importSongFile(File file) throws IOException {
         return songManager.importSongFile(file);
     }
 
-    /**
-     * Show only songs where title or artist contains the query.
+    /*
+    filters songs that match the query
      */
     public void filter(String query) {
         filteredList.setPredicate(song -> SongManager.matchesFilter(song, query));
     }
 
-    /**
-     * Show all songs again.
+    /*
+    Clears filter and shows all songs again
      */
     public void clearFilter() {
         filteredList.setPredicate(null);

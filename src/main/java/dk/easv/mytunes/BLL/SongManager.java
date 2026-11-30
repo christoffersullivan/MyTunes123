@@ -40,7 +40,6 @@ public class SongManager {
     }
 
     /*
-    test next time newsong.settime!!!!!!!!
     math.round rounds the song to whole numbers and creates the new song in the database.
      */
     public Song createSong(Song newSong) throws Exception {
@@ -70,7 +69,7 @@ public class SongManager {
      */
     public static List<String> getCategories() {
         return Arrays.asList("Pop", "Rock", "Hip-Hop", "R&B", "Electronic", "Jazz",
-                "Classical", "Country", "Metal", "Folk", "Soundtrack","indie","techno","Other");
+                "Classical", "Country", "Metal", "Folk", "Soundtrack", "Indie", "Techno", "Other");
     }
 
 
@@ -93,35 +92,6 @@ public class SongManager {
     }
 
 
-    /*
-
-
-    public String importSongFile(File source) throws IOException {
-        Path musicDirectory = Paths.get(MUSIC_FOLDER);
-        Files.createDirectories(musicDirectory);
-
-        String name = source.getName();
-        int dot = name.lastIndexOf('.');
-        String base = dot > 0 ? name.substring(0, dot) : name;
-        String ext = dot > 0 ? name.substring(dot) : "";
-
-        Path target = musicDirectory.resolve(name);
-        int counter = 1;
-        while (Files.exists(target)) {
-            // Same name and size: it is already imported, reuse it
-            if (Files.size(target) == source.length()) {
-                return MUSIC_FOLDER + "/" + target.getFileName();
-            }
-            target = musicDirectory.resolve(base + "_" + counter++ + ext);
-        }
-
-        Files.copy(source.toPath(), target);
-        return MUSIC_FOLDER + "/" + target.getFileName();
-    }
-    */
-    /*
-    tester!!!!!!!!!!!!!
-     */
     public String importSongFile(File source) throws IOException {
         Path musicDirectory = Paths.get(MUSIC_FOLDER);
         Files.createDirectories(musicDirectory);

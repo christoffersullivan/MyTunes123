@@ -84,26 +84,6 @@ public class CreateNewSongController {
 
         chosenFile = file;
         lstSongFile.getItems().setAll(file.getAbsolutePath());
-        detectDuration(file);//!!!!!!!
-    }
-
-    /**
-     * Reads the song length from the file and fills in the time field.
-     * If it fails, the user can type the time manually.!!!!!
-     */
-    private void detectDuration(File file) {
-        try {
-            Media media = new Media(file.toURI().toString());
-            durationProbe = new MediaPlayer(media);
-            durationProbe.setOnReady(() -> {
-                txtTime.setText(TimeUtil.format(media.getDuration().toSeconds()));
-                durationProbe.dispose();
-                durationProbe = null;
-            });
-            durationProbe.setOnError(() -> txtTime.setPromptText("Could not read the length - enter it manually"));
-        } catch (Exception e) {
-            txtTime.setPromptText("Could not read the length - enter it manually");
-        }
     }
 
     /*
@@ -136,16 +116,6 @@ public class CreateNewSongController {
             AlertUtil.showWarning("Please choose a song file (mp3 or wav).");
             return;
         }
-
-        /*
-        null ? is a short if/else because null is a condition
-         */
-        try {
-            String filePath = songToEdit != null ? songToEdit.getFilePath() : null;
-            if (chosenFile != null) {
-                filePath = songModel.importSongFile(chosenFile);
-            }
-            /* test this
             try {
                 String filePath;
                 if (songToEdit != null) {
@@ -157,8 +127,6 @@ public class CreateNewSongController {
                 if (chosenFile != null) {
                     filePath = songModel.importSongFile(chosenFile);
                 }
-                !!!!!
-             */
 
             if (songToEdit == null) {
                 songModel.createSong(new Song(-1, title, artist, category, time, filePath));
