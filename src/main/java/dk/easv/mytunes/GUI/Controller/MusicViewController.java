@@ -380,9 +380,9 @@ opening of new windows.
             return;
         }
 
-/*
-if no song is selected and i press start, it will play the first song in the index.
- */
+    /*
+    if no song is selected and i press start, it will play the first song in the index.
+    */
         Song toPlay = selected;
         if (toPlay == null && !tblSongs.getItems().isEmpty()) {
             toPlay = tblSongs.getItems().get(0);
@@ -522,13 +522,6 @@ if no song is selected and i press start, it will play the first song in the ind
         }
     }
 
-    // =====================================================================
-    // Helpers
-    // =====================================================================
-
-    /**
-     * Shows a window on top of the main window and waits until it is closed.
-     */
     private void showDialog(Parent root, String title) {
         Stage stage = new Stage();
         stage.setTitle(title);
